@@ -942,6 +942,30 @@ em {
 
 }
 
+/* NAVBAR LOGO */
+
+.nav .logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.nav-logo {
+  width: 170px;
+  height: 65px;
+  object-fit: contain;
+  display: block;
+}
+
+/* MOBILE LOGO */
+
+@media (max-width: 860px) {
+  .nav-logo {
+    width: 145px;
+    height: 55px;
+  }
+}
+
 /* =========================================
    REDUCED MOTION
 ========================================= */
