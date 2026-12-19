@@ -20,7 +20,7 @@ export default function Navbar() {
       {/* LEFT SIDE LOGO */}
       <Link to="/" className="logo">
   <img
-    src="/images/Logo.png"
+    src="/images/Logo1.png"
     alt="Smile Please"
     className="nav-logo"
   />
