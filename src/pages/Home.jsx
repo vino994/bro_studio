@@ -15,49 +15,49 @@ export default function Home() {
       desc="Cinematic Indian wedding photography, videography and event management."
     >
 
-      {/* HERO SECTION WITH FULL SCREEN VIDEO */}
-      <section className="hero">
-<section className="hero">
+      {/* HERO VIDEO BACKGROUND */}
+      <section className="hero hero-video">
 
-  <video
-    className="hero-video"
-    autoPlay
-    muted
-    loop
-    playsInline
-    preload="auto"
-  >
-    <source
-      src={`${import.meta.env.BASE_URL}image/Home.mp4`}
-      type="video/mp4"
-    />
-    Your browser does not support HTML video.
-  </video>
+        <video
+          className="hero-bg-video"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          poster={gallery[0]?.src}
+        >
+          <source
+            src={`${import.meta.env.BASE_URL}image/Home.mp4`}
+            type="video/mp4"
+          />
+          Your browser does not support HTML video.
+        </video>
 
-  <div className="hero-overlay"></div>
+        <div className="hero-overlay"></div>
 
-  <div className="hero-content">
-    <h1>Capturing Your Most Beautiful Moments.</h1>
+        <div className="hero-content">
+          <h1>Capturing Your Most Beautiful Moments.</h1>
 
-    <p>
-      We preserve the laughter, the ritual and the quiet glances,
-      so you can return to your day for the rest of your life.
-    </p>
+          <p>
+            We preserve the laughter, the ritual and the quiet glances,
+            so you can return to your day for the rest of your life.
+          </p>
 
-    <div className="row">
-      <Link className="btn" to="/gallery">
-        Explore our work
-      </Link>
+          <div className="row">
+            <Link className="btn" to="/gallery">
+              Explore our work
+            </Link>
 
-      <Link className="btn ghost" to="/contact">
-        Book your event
-      </Link>
-    </div>
-  </div>
+            <Link className="btn ghost" to="/contact">
+              Book your event
+            </Link>
+          </div>
+        </div>
 
-</section>
+      </section>
 
-      {/* CAROUSEL SECTION */}
+      {/* CAROUSEL */}
       <section className="sec">
         <Carousel items={gallery.slice(0, 9)} />
         <p className="badge">
@@ -65,13 +65,13 @@ export default function Home() {
         </p>
       </section>
 
-      {/* ABOUT SECTION */}
+      {/* ABOUT */}
       <section className="sec split">
 
         <Reveal>
           <img
             className="round"
-            src={gallery[5].src}
+            src={gallery[5]?.src}
             alt="Couple at golden hour"
             loading="lazy"
           />
@@ -93,7 +93,7 @@ export default function Home() {
 
       </section>
 
-      {/* SERVICES SECTION */}
+      {/* SERVICES */}
       <section className="sec">
         <h2>Our services</h2>
 
