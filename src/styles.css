@@ -1,4 +1,8 @@
 
+/* =========================================
+   AURELIA STUDIO - MAIN STYLESHEET
+========================================= */
+
 :root {
   --ivory: #F7F1E5;
   --beige: #E8DAC3;
@@ -11,6 +15,7 @@
 * {
   box-sizing: border-box;
   margin: 0;
+  padding: 0;
 }
 
 html {
@@ -21,6 +26,7 @@ body {
   font: 400 1rem/1.7 Jost, sans-serif;
   background: var(--ivory);
   color: var(--ink);
+  overflow-x: hidden;
 }
 
 h1, h2, h3, .logo {
@@ -58,16 +64,21 @@ ul {
   padding: 0;
 }
 
+/* =========================================
+   BUTTONS
+========================================= */
+
 .btn {
   display: inline-flex;
   gap: .5rem;
   align-items: center;
+  justify-content: center;
   padding: .85rem 1.8rem;
   border-radius: 99px;
   background: var(--terra);
   color: #fff;
   border: 0;
-  font: 500 1rem Jost;
+  font: 500 1rem Jost, sans-serif;
   cursor: pointer;
   transition: transform .25s, background .25s;
 }
@@ -84,6 +95,7 @@ ul {
 .btn.ghost {
   background: transparent;
   border: 1px solid #fff;
+  color: #fff;
 }
 
 :focus-visible {
@@ -91,16 +103,21 @@ ul {
   outline-offset: 3px;
 }
 
-/* NAVIGATION */
+/* =========================================
+   NAVIGATION
+========================================= */
 
 .nav {
   position: sticky;
   top: 0;
   z-index: 50;
+
   display: flex;
   justify-content: space-between;
   align-items: center;
+
   padding: .9rem 5vw;
+
   background: rgba(247,241,229,.92);
   backdrop-filter: blur(10px);
 }
@@ -123,41 +140,109 @@ ul {
   display: none;
   background: none;
   border: 0;
+  cursor: pointer;
 }
 
-/* PAGE */
+/* =========================================
+   PAGE ANIMATION
+========================================= */
 
 .page {
   animation: fade .6s;
 }
 
 @keyframes fade {
-  from { opacity: 0; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
-/* HERO SECTION */
+/* =========================================
+   HERO - VIDEO BACKGROUND
+========================================= */
 
-.hero {
+.hero.hero-video {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  width: 100%;
   min-height: 88vh;
-  display: grid;
-  align-items: end;
-  padding: 5vw;
+  min-height: 88svh;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  padding: 100px 5vw;
+
   color: #fff;
-  background:
-    linear-gradient(0deg,rgba(15,30,22,.85),rgba(15,30,22,.35)),
-    url(/images/p10.svg) center/cover fixed;
+
+  /* Remove old green and SVG background */
+  background: #151b17;
 }
 
-.hero.short {
-  min-height: 55vh;
-  background-image:
-    linear-gradient(0deg,rgba(15,30,22,.85),rgba(15,30,22,.35)),
-    url(/images/p3.svg);
+/* Background video */
+
+.hero-bg-video {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  z-index: -2;
 }
 
-.hero p {
+/* Video dark overlay */
+
+.hero.hero-video .hero-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    90deg,
+    rgba(0,0,0,.68),
+    rgba(0,0,0,.35),
+    rgba(0,0,0,.15)
+  );
+
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Hero text */
+
+.hero.hero-video .hero-content {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  max-width: 850px;
+
+  color: #fff;
+}
+
+.hero.hero-video .hero-content h1 {
+  color: #fff;
+  max-width: 800px;
+}
+
+.hero.hero-video .hero-content p {
+  color: rgba(255,255,255,.95);
+
   max-width: 34rem;
+
   margin: 1.2rem 0 2rem;
+
   font-size: 1.15rem;
 }
 
@@ -167,72 +252,23 @@ ul {
   flex-wrap: wrap;
 }
 
-/* FULL SCREEN VIDEO HERO */
+/* Short hero for other pages */
 
-.hero.hero-video {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  min-height: 100vh;
-  min-height: 100svh;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  padding: 8vw 5vw;
-  background: none;
-  color: #fff;
+.hero.short {
+  min-height: 55vh;
+
+  background:
+    linear-gradient(
+      0deg,
+      rgba(15,30,22,.85),
+      rgba(15,30,22,.35)
+    ),
+    url('/images/p3.svg') center/cover;
 }
 
-/* BACKGROUND VIDEO */
-
-.hero-bg-video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  z-index: 0;
-}
-
-/* DARK OVERLAY */
-
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(10,20,15,.78),
-    rgba(10,20,15,.35),
-    rgba(10,20,15,.15)
-  );
-  z-index: 1;
-}
-
-/* HERO TEXT */
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 850px;
-  color: #fff;
-}
-
-.hero-content h1 {
-  color: #fff;
-  max-width: 800px;
-}
-
-.hero-content p {
-  color: rgba(255,255,255,.9);
-  max-width: 34rem;
-  margin: 1.2rem 0 2rem;
-  font-size: 1.15rem;
-}
-
-/* GENERAL SECTIONS */
+/* =========================================
+   GENERAL SECTIONS
+========================================= */
 
 .sec {
   padding: 5rem 5vw;
@@ -260,6 +296,10 @@ ul {
   margin-top: 2rem;
 }
 
+/* =========================================
+   ABOUT SECTION
+========================================= */
+
 .split {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -286,7 +326,9 @@ ul {
   object-fit: cover;
 }
 
-/* GRIDS */
+/* =========================================
+   GRIDS
+========================================= */
 
 .grid2 {
   display: grid;
@@ -306,7 +348,9 @@ ul {
   gap: 2rem;
 }
 
-/* SERVICES */
+/* =========================================
+   SERVICES
+========================================= */
 
 .svc {
   border-radius: var(--r);
@@ -349,18 +393,24 @@ ul {
   aspect-ratio: auto;
 }
 
-/* GALLERY */
+/* =========================================
+   GALLERY
+========================================= */
 
 .masonry {
   columns: 3 240px;
   gap: 1rem;
 }
 
-.masonry img, .tile {
+.masonry img,
+.tile {
   width: 100%;
   margin-bottom: 1rem;
+
   border-radius: var(--r);
+
   break-inside: avoid;
+
   aspect-ratio: 1;
   object-fit: cover;
 }
@@ -392,10 +442,18 @@ ul {
 .tile span {
   position: absolute;
   inset: auto 0 0;
+
   padding: 2rem 1rem 1rem;
+
   color: #fff;
   text-align: left;
-  background: linear-gradient(0deg,rgba(0,0,0,.7),transparent);
+
+  background: linear-gradient(
+    0deg,
+    rgba(0,0,0,.7),
+    transparent
+  );
+
   opacity: 0;
   transition: opacity .3s;
 }
@@ -405,15 +463,21 @@ ul {
   opacity: 1;
 }
 
-/* LIGHTBOX */
+/* =========================================
+   LIGHTBOX
+========================================= */
 
 .lb {
   position: fixed;
   inset: 0;
+
   z-index: 100;
+
   background: rgba(10,20,15,.95);
+
   display: grid;
   place-items: center;
+
   color: #fff;
 }
 
@@ -432,13 +496,17 @@ ul {
   position: absolute;
   top: 1rem;
   right: 1rem;
+
   background: none;
   border: 0;
+
   color: #fff;
   cursor: pointer;
 }
 
-/* CAROUSEL */
+/* =========================================
+   CAROUSEL
+========================================= */
 
 .car {
   position: relative;
@@ -456,12 +524,22 @@ ul {
   position: absolute;
   top: 50%;
   left: 50%;
+
   width: clamp(180px,25vw,340px);
   height: 100%;
-  transform: translate(-50%,-50%) translateX(calc(var(--d)*68%)) scale(calc(1 - var(--a)*.13));
-  transition: transform .8s cubic-bezier(.65,0,.35,1),opacity .8s;
+
+  transform:
+    translate(-50%,-50%)
+    translateX(calc(var(--d)*68%))
+    scale(calc(1 - var(--a)*.13));
+
+  transition:
+    transform .8s cubic-bezier(.65,0,.35,1),
+    opacity .8s;
+
   border-radius: var(--r);
   overflow: hidden;
+
   box-shadow: 0 20px 40px rgba(0,0,0,.18);
 }
 
@@ -481,13 +559,19 @@ ul {
   position: absolute;
   top: 50%;
   z-index: 20;
+
   transform: translateY(-50%);
+
   width: 46px;
   height: 46px;
+
   border-radius: 50%;
   border: 0;
+
   background: rgba(255,255,255,.9);
+
   cursor: pointer;
+
   display: grid;
   place-items: center;
 }
@@ -500,22 +584,31 @@ ul {
   right: 2vw;
 }
 
-/* BADGES */
+/* =========================================
+   BADGES
+========================================= */
 
 .badge {
   width: fit-content;
+
   margin: 1.5rem auto 0;
   padding: .5rem 1.4rem;
+
   border-radius: 99px;
+
   background: var(--beige);
 }
 
-/* TESTIMONIALS */
+/* =========================================
+   TESTIMONIALS
+========================================= */
 
 .testi {
   max-width: 700px;
   margin: auto;
+
   text-align: center;
+
   display: grid;
 }
 
@@ -530,7 +623,8 @@ ul {
 }
 
 .testi p {
-  font: italic 500 1.9rem/1.4 'Cormorant Garamond',serif;
+  font: italic 500 1.9rem/1.4
+    'Cormorant Garamond', serif;
 }
 
 .testi cite {
@@ -540,17 +634,22 @@ ul {
 
 .dots {
   grid-area: 2/1;
+
   display: flex;
   gap: .5rem;
+
   justify-content: center;
+
   margin-top: 1.5rem;
 }
 
 .dots button {
   width: 10px;
   height: 10px;
+
   border-radius: 50%;
   border: 0;
+
   background: var(--beige);
   cursor: pointer;
 }
@@ -559,24 +658,35 @@ ul {
   background: var(--terra);
 }
 
-/* CALL TO ACTION */
+/* =========================================
+   CALL TO ACTION
+========================================= */
 
 .cta {
   padding: 6rem 5vw;
+
   text-align: center;
+
   color: #fff;
+
   background:
-    linear-gradient(rgba(31,58,46,.88),rgba(31,58,46,.88)),
-    url(/images/p12.svg) center/cover;
+    linear-gradient(
+      rgba(31,58,46,.88),
+      rgba(31,58,46,.88)
+    ),
+    url('/images/p12.svg') center/cover;
 }
 
 .cta h2 {
   margin-bottom: 2rem;
 }
 
-/* PRICING */
+/* =========================================
+   PRICING
+========================================= */
 
-.pkg, .card {
+.pkg,
+.card {
   padding: 2rem;
   border-radius: var(--r);
   background: var(--beige);
@@ -593,7 +703,7 @@ ul {
 }
 
 .price {
-  font: 600 2rem 'Cormorant Garamond',serif;
+  font: 600 2rem 'Cormorant Garamond', serif;
   margin: .5rem 0;
 }
 
@@ -601,7 +711,9 @@ ul {
   margin-top: 1rem;
 }
 
-/* TEAM */
+/* =========================================
+   TEAM
+========================================= */
 
 .member {
   text-align: center;
@@ -611,7 +723,9 @@ ul {
   margin-bottom: 1rem;
 }
 
-/* FORMS */
+/* =========================================
+   FORMS
+========================================= */
 
 form {
   display: grid;
@@ -624,11 +738,16 @@ label {
   font-weight: 500;
 }
 
-input, select, textarea {
+input,
+select,
+textarea {
   padding: .8rem 1rem;
+
   border-radius: 12px;
   border: 1px solid #cdbd9f;
+
   background: #fff;
+
   font: inherit;
 }
 
@@ -637,13 +756,19 @@ em {
   font-size: .9rem;
 }
 
-/* MAP */
+/* =========================================
+   MAP
+========================================= */
 
 .map {
   margin-top: 1.5rem;
+
   height: 200px;
+
   border-radius: var(--r);
+
   background: var(--beige);
+
   display: grid;
   place-items: center;
 }
@@ -652,13 +777,18 @@ em {
   text-align: center;
 }
 
-/* FOOTER */
+/* =========================================
+   FOOTER
+========================================= */
 
 .foot {
   display: grid;
   grid-template-columns: 2fr 1fr 2fr;
+
   gap: 2rem;
+
   padding: 4rem 5vw;
+
   background: var(--forest);
   color: var(--ivory);
 }
@@ -667,12 +797,18 @@ em {
   display: block;
 }
 
-/* REVEAL ANIMATION */
+/* =========================================
+   REVEAL ANIMATION
+========================================= */
 
 .reveal {
   opacity: 0;
+
   transform: translateY(24px);
-  transition: opacity .9s,transform .9s;
+
+  transition:
+    opacity .9s,
+    transform .9s;
 }
 
 .reveal.in {
@@ -680,9 +816,12 @@ em {
   transform: none;
 }
 
-/* MOBILE RESPONSIVE */
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
 
-@media(max-width:860px) {
+@media (max-width: 860px) {
+
   .split,
   .grid2,
   .grid3,
@@ -702,12 +841,17 @@ em {
 
   .nav nav {
     position: absolute;
+
     top: 100%;
     left: 0;
     right: 0;
+
     flex-direction: column;
+
     padding: 1.5rem;
+
     background: var(--ivory);
+
     display: none;
   }
 
@@ -719,32 +863,81 @@ em {
     width: 55vw;
   }
 
-  .hero {
-    background-attachment: scroll;
-  }
-
   .hero.hero-video {
-    min-height: 100vh;
-    min-height: 100svh;
+    min-height: 88vh;
+    min-height: 88svh;
+
     padding: 100px 6vw 70px;
   }
 
-  .hero-overlay {
-    background: rgba(10,20,15,.55);
+  .hero.hero-video .hero-overlay {
+    background: rgba(0,0,0,.48);
   }
 
-  .hero-content h1 {
+  .hero.hero-video .hero-content h1 {
     font-size: clamp(2.8rem,10vw,4.5rem);
   }
 
   .pkg.feat {
     transform: none;
   }
+
 }
 
-/* REDUCED MOTION */
+/* =========================================
+   SMALL MOBILE
+========================================= */
 
-@media(prefers-reduced-motion:reduce) {
+@media (max-width: 480px) {
+
+  .hero.hero-video {
+    min-height: 85vh;
+    min-height: 85svh;
+
+    padding: 90px 6vw 55px;
+  }
+
+  .hero.hero-video .hero-content h1 {
+    font-size: 2.8rem;
+  }
+
+  .hero.hero-video .hero-content p {
+    font-size: 1rem;
+  }
+
+  .hero.hero-video .row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero.hero-video .btn {
+    width: 100%;
+  }
+
+  .sec {
+    padding: 3.5rem 6vw;
+  }
+
+  .masonry {
+    columns: 2 140px;
+  }
+
+  .testi p {
+    font-size: 1.5rem;
+  }
+
+  .foot {
+    padding: 3rem 6vw;
+  }
+
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
   * {
     animation: none !important;
     transition: none !important;
@@ -754,4 +947,5 @@ em {
     opacity: 1;
     transform: none;
   }
+
 }
