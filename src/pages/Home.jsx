@@ -17,40 +17,45 @@ export default function Home() {
 
       {/* HERO SECTION WITH FULL SCREEN VIDEO */}
       <section className="hero">
+<section className="hero">
 
-        <video
-          className="hero-video"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-        >
-          <source src="/image/Home.mp4" type="video/mp4" />
-        </video>
+  <video
+    className="hero-video"
+    autoPlay
+    muted
+    loop
+    playsInline
+    preload="auto"
+  >
+    <source
+      src={`${import.meta.env.BASE_URL}image/Home.mp4`}
+      type="video/mp4"
+    />
+    Your browser does not support HTML video.
+  </video>
 
-        <div className="hero-overlay"></div>
+  <div className="hero-overlay"></div>
 
-        <div className="hero-content">
-          <h1>Capturing Your Most Beautiful Moments.</h1>
+  <div className="hero-content">
+    <h1>Capturing Your Most Beautiful Moments.</h1>
 
-          <p>
-            We preserve the laughter, the ritual and the quiet glances,
-            so you can return to your day for the rest of your life.
-          </p>
+    <p>
+      We preserve the laughter, the ritual and the quiet glances,
+      so you can return to your day for the rest of your life.
+    </p>
 
-          <div className="row">
-            <Link className="btn" to="/gallery">
-              Explore our work
-            </Link>
+    <div className="row">
+      <Link className="btn" to="/gallery">
+        Explore our work
+      </Link>
 
-            <Link className="btn ghost" to="/contact">
-              Book your event
-            </Link>
-          </div>
-        </div>
+      <Link className="btn ghost" to="/contact">
+        Book your event
+      </Link>
+    </div>
+  </div>
 
-      </section>
+</section>
 
       {/* CAROUSEL SECTION */}
       <section className="sec">
