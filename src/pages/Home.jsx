@@ -18,21 +18,22 @@ export default function Home() {
       {/* HERO VIDEO BACKGROUND */}
       <section className="hero hero-video">
 
-        <video
-          className="hero-bg-video"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          poster={gallery[0]?.src}
-        >
-          <source
-            src={`${import.meta.env.BASE_URL}image/Home.mp4`}
-            type="video/mp4"
-          />
-          Your browser does not support HTML video.
-        </video>
+        
+<video
+  className="hero-bg-video"
+  autoPlay
+  muted
+  loop
+  playsInline
+  controls
+  preload="auto"
+>
+  <source
+    src={`${import.meta.env.BASE_URL}image/Home.mp4`}
+    type="video/mp4"
+  />
+</video>
+
 
         <div className="hero-overlay"></div>
 
