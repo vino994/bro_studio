@@ -19,20 +19,23 @@ export default function Home() {
       <section className="hero hero-video">
 
         
+
 <video
   className="hero-bg-video"
   autoPlay
   muted
   loop
   playsInline
-  controls
   preload="auto"
+  disablePictureInPicture
+  controlsList="nodownload nofullscreen noremoteplayback"
 >
   <source
-    src={`${import.meta.env.BASE_URL}images/Home.mp4`}
+    src="/images/Home.mp4"
     type="video/mp4"
   />
 </video>
+
 
 
         <div className="hero-overlay"></div>
