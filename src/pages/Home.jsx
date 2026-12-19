@@ -29,7 +29,7 @@ export default function Home() {
   preload="auto"
 >
   <source
-    src={`${import.meta.env.BASE_URL}image/Home.mp4`}
+    src={`${import.meta.env.BASE_URL}images/Home.mp4`}
     type="video/mp4"
   />
 </video>
